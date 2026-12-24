@@ -68,8 +68,8 @@ jobs:
 
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           DATE=$(date -u +%Y%m%d)
-          docker run --rm app:test mergerfs --version || echo "exit code $?"
-          VERSION=$( (docker run --rm app:test mergerfs --version 2>&1 || true) | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1)
+          # the Debian build of mergerfs does not know its own version
+          VERSION=$(docker run --rm app:test dpkg-query -W -f '${Version}' mergerfs | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -n1)
           test -n "$VERSION"
           TAGS="latest $VERSION $VERSION-$DATE"
 
