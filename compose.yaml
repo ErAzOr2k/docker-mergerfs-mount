@@ -1,0 +1,17 @@
+services:
+  mergerfs:
+    image: ghcr.io/erazor2k/docker-mergerfs-mount:latest
+    container_name: mergerfs
+    restart: unless-stopped
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    environment:
+      - FILESYSTEMS=/disk1:/disk2
+    volumes:
+      - "/path/to/disk1:/disk1"
+      - "/path/to/disk2:/disk2"
+      - "/path/to/merged:/mnt:shared"
