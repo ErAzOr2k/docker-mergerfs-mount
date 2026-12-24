@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build image
         run: docker build --pull -t app:test .
@@ -53,7 +53,7 @@ jobs:
           test "$(cat /tmp/disk1/c /tmp/disk2/c 2>/dev/null)" = new
 
       - name: Login to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
